@@ -1,0 +1,235 @@
+/* Estilos inspirados na Netflix para página de seleção de perfis */
+
+/* Reset de margens, paddings e define box-sizing para todos os elementos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Define o fundo gradiente, cor do texto, fonte, altura total da viewport, centralização e esconde overflow */
+body {
+    background: linear-gradient(135deg, #000 0%, #141414 100%);
+    color: #fff;
+    font-family: 'Netflix Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Estilos para light mode */
+body.light-mode {
+    background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+    color: #000;
+}
+
+/* Centraliza o conteúdo principal em coluna, define espaçamento e largura máxima */
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+    padding: 2rem;
+    max-width: 800px;
+    width: 100%;
+}
+
+/* Estiliza o título principal com tamanho grande, peso leve, centralização e animação de fade-in */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 700px;
+}
+
+header h1 {
+    font-size: 3.5rem;
+    font-weight: 300;
+    text-align: center;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+    animation: fadeIn 1s ease-in-out;
+    flex: 1;
+}
+
+/* Botão de toggle do tema */
+#theme-toggle {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #fff;
+    transition: color 0.3s ease;
+    margin-left: auto;
+}
+
+body.light-mode #theme-toggle {
+    color: #000;
+}
+
+/* Define a animação de fade-in para o título */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Cria um grid para os perfis com divisão em colunas */
+.profiles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+    max-width: 700px;
+    width: 100%;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    place-items: center;
+}
+
+/* Estiliza cada perfil como item de lista, com cursor pointer, transições e padding */
+.profile {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+/* Estiliza a lista não ordenada dentro do perfil */
+.profile ul {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Remove estilos de lista dos itens */
+.profile ul li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Aumenta o tamanho do perfil no hover */
+.profile:hover {
+    transform: scale(1.08);
+}
+
+/* Adiciona contorno vermelho para foco (acessibilidade) */
+.profile:focus {
+    outline: 2px solid #e50914;
+    outline-offset: 4px;
+}
+
+/* Define tamanho, forma circular, ajuste de imagem, borda transparente e sombra para as imagens dos perfis */
+.profile img {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid transparent;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Muda a cor da borda e aumenta a sombra da imagem no hover */
+.profile:hover img {
+    border-color: #969494;
+    box-shadow: 0 8px 25px rgba(145, 229, 9, 0.3);
+}
+
+body.light-mode .profile:hover img {
+    border-color: #ccc;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Estiliza o nome do perfil com tamanho, peso e transição de cor */
+.profile h2 {
+    font-size: 1.4rem;
+    font-weight: 400;
+    text-align: center;
+    transition: color 0.3s ease;
+}
+
+/* Muda a cor do texto do nome no hover */
+.profile:hover h2 {
+    color: #fffefe;
+}
+
+body.light-mode .profile:hover h2 {
+    color: #333;
+}
+
+/* Responsividade aprimorada para telas menores que 768px */
+@media (max-width: 768px) {
+    /* Reduz o tamanho do título */
+    header h1 {
+        font-size: 2.5rem;
+    }
+
+    /* Ajusta o grid para 2 colunas */
+    .profiles {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+
+    /* Reduz o tamanho das imagens */
+    .profile img {
+        width: 130px;
+        height: 130px;
+    }
+
+    /* Reduz o tamanho do texto dos nomes */
+    .profile h2 {
+        font-size: 1.2rem;
+    }
+}
+
+/* Responsividade para telas menores que 480px */
+@media (max-width: 480px) {
+    /* Ajusta o grid para 2 colunas */
+    .profiles {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    /* Mantém o tamanho das imagens */
+    .profile img {
+        width: 120px;
+        height: 120px;
+    }
+
+    /* Reduz o tamanho do título */
+    header h1 {
+        font-size: 2rem;
+    }
+
+    /* Reduz o padding do main para telas pequenas */
+    main {
+        padding: 1rem;
+        gap: 2rem;
+    }
+}
+
+/* Responsividade para telas grandes (desktops) */
+@media (min-width: 1024px) {
+    .profiles {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 3rem;
+    }
+
+    .profile img {
+        width: 180px;
+        height: 180px;
+    }
+
+    .profile h2 {
+        font-size: 1.5rem;
+    }
+}
